@@ -27,10 +27,14 @@ document.querySelectorAll('.index-video').forEach(element => {
     });
 });
 
-document.querySelector('#modalForVideo').addEventListener('hide.bs.modal', () => {
-    document.querySelector('#modalForVideo .modal-content').innerHTML = '';
-    swiper.autoplay.start();
-});
+const modalForVideo = document.querySelector('#modalForVideo');
+if (modalForVideo) {
+    modalForVideo.addEventListener('hide.bs.modal', () => {
+        const modalContent = document.querySelector('#modalForVideo .modal-content');
+        if (modalContent) modalContent.innerHTML = '';
+        if (swiper && swiper.autoplay) swiper.autoplay.start();
+    });
+}
 
 window.addEventListener('load', () => {
     let index_about = document.querySelector('.index-about-background');
