@@ -714,6 +714,28 @@ footer ul.social-icons {
     aspect-ratio: 16/9;
 }
 
+/* Prevent images from being stretched and preserve natural aspect ratio */
+img.card-img-top {
+    max-width: 100%;
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Thumbnail images in the index swiper: use cover to avoid distortion */
+.section-index-index .swiper-slide img {
+    width: 360px;
+    aspect-ratio: 16/9;
+    height: auto;
+    object-fit: cover;
+}
+
+.card-img-scale {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
 .section-index-index .index-about-backgroundimg {
     width: 100%;
     height: 100%;
